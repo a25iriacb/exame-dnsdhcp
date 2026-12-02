@@ -1,0 +1,30 @@
+key "kattegat-bruno" {
+	algorithm HMAC-SHA256;
+	secret "x8Q4RDwaOi8Zw6IluU3A1EoLhjxcm07t8xtOyMVrYjw=";
+};
+
+controls {
+	inet 127.0.0.1 port 953 allow { 127.0.0.1; } keys { "rndc-key"; };
+	inet 192.168.1.22 port 953 allow { 192.168.1.30; } keys { "kattegat-bruno"; };
+};
+
+include "/etc/bind/rndc.key";
+
+zone "kattegat.bruno" {
+	type primary;
+	file "/var/cache/bind/zonas/db.kattegat.bruno";
+	allow-transfer { key "kattegat-bruno"; };
+};
+
+zone "1.168.192.in-addr.arpa" {
+	type primary;
+	file "/var/cache/bind/zonas/db.1.168.192.in-addr.arpa";
+	allow-transfer { key "kattegat-bruno"; };
+	allow-update { key "kattegat-bruno"; };
+};
+
+zone "asgard.bruno" {
+	type primary;
+	file "/var/cache/bind/zonas/db.asgard.bruno";
+	allow-update { key "kattegat-bruno"; };
+};

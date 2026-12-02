@@ -1,0 +1,14 @@
+options {
+	directory "/var/cache/bind";
+	forwarders {
+		10.0.4.1;
+	};
+};
+
+logging {
+	channel resolver_log {
+		file "/logs/consultas.log";
+		severity debug;
+	};
+	category resolver { resolver_log; };
+};

@@ -1,0 +1,115 @@
+# Substitúe 1 polo número asignado ao teu grupo/rede (valor X do enunciado) en todas as ocorrencias.
+services:
+
+  router:
+    build: ./docker/router
+    hostname: router
+    networks:
+      rede_islandia:
+        ipv4_address: 192.168.200.254  
+        interface_name: eth0  
+      rede_northumbria:
+        ipv4_address: 192.168.1.254
+        interface_name: eth1
+    cap_add:
+      - NET_ADMIN    
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.rp_filter=0
+      - net.ipv4.conf.default.rp_filter=0
+
+  athelstan:
+    build: docker/dnsserver
+    hostname: athelstan
+    command: ["-f","-4"]    
+    environment:
+      GATEWAY: 192.168.1.254
+    cap_add:
+      - NET_ADMIN
+    networks:
+      rede_northumbria:
+        ipv4_address: 192.168.1.21
+    volumes:
+      - ./athelstan/named.conf.options:/etc/bind/named.conf.options
+      - ./athelstan/logs:/logs
+
+  ragnar:
+    build: docker/dnsserver
+    hostname: ragnar
+    environment:
+      GATEWAY: 192.168.1.254
+    cap_add:
+      - NET_ADMIN
+    networks:
+      rede_northumbria:
+        ipv4_address: 192.168.1.22
+    volumes:
+      - ./ragnar/named.conf.local:/etc/bind/named.conf.local
+      - ./ragnar/named.conf.options:/etc/bind/named.conf.options
+      - ./ragnar/zonas:/var/cache/bind/zonas
+
+  lagertha:
+    build: docker/dnsserver
+    hostname: lagertha
+    environment:
+      GATEWAY: 192.168.1.254
+    cap_add:
+      - NET_ADMIN
+    networks:
+      rede_northumbria:
+        ipv4_address: 192.168.1.23
+    volumes:
+      - ./lagertha/named.conf.local:/etc/bind/named.conf.local
+      - ./lagertha/named.conf.options:/etc/bind/named.conf.options
+
+  bjorn:
+    build: docker/dnsserver
+    hostname: bjorn
+    environment:
+      GATEWAY: 192.168.1.254
+    cap_add:
+      - NET_ADMIN
+    networks:
+      rede_northumbria:
+        ipv4_address: 192.168.1.24
+    volumes:
+      - ./bjorn/named.conf.local:/etc/bind/named.conf.local
+      - ./bjorn/named.conf.options:/etc/bind/named.conf.options
+      - ./bjorn/zonas:/var/cache/bind/zonas
+
+  # Cliente de probas
+  ivar:
+    build: ./docker/cliente
+    hostname: ivar
+    # Resolución de nomes curtos (non FQDN) a través de athelstan.
+    # Substitúe "nome" polo teu nome de pila (dominio kattegat.<teu_nome>).
+    dns:
+      - 192.168.1.22
+    dns_search:
+      - kattegat.bruno
+    dns_opt:
+      - ndots:1
+      - timeout:2
+      - attempts:2
+    cap_add:
+      - NET_ADMIN
+    networks:
+      rede_northumbria:
+        ipv4_address: 192.168.1.30
+    volumes:
+      - ./ivar/dns:/dns
+      - ./ivar/rndc.conf:/etc/bind/rndc.conf
+    depends_on:
+      - athelstan
+
+networks:
+  rede_northumbria:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.1.0/24
+  rede_islandia:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.200.0/24             

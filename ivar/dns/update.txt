@@ -1,0 +1,5 @@
+server 192.168.1.22
+zone asgard.bruno
+update add ubbe.asgard.bruno 3600 A 192.168.1.83
+send
+quit

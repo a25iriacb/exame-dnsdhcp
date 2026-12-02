@@ -1,0 +1,52 @@
+lease {
+  interface "eth0";
+  fixed-address 192.168.1.102;
+  option subnet-mask 255.255.255.0;
+  option routers 192.168.1.254;
+  option dhcp-lease-time 3600;
+  option dhcp-message-type 5;
+  option domain-name-servers 192.168.1.22;
+  option dhcp-server-identifier 192.168.1.20;
+  option dhcp-renewal-time 900;
+  option dhcp-rebinding-time 1800;
+  option host-name "freydis";
+  renew 3 2026/11/25 11:54:34;
+  rebind 3 2026/11/25 12:13:08;
+  expire 3 2026/11/25 12:43:08;
+}
+lease {
+  interface "eth0";
+  fixed-address 192.168.1.50;
+  option subnet-mask 255.255.255.0;
+  option dhcp-lease-time 43200;
+  option routers 192.168.1.253;
+  option dhcp-message-type 5;
+  option dhcp-server-identifier 192.168.1.20;
+  option domain-name-servers 192.168.1.22;
+  option dhcp-renewal-time 900;
+  option dhcp-rebinding-time 1800;
+  option ntp-servers 10.0.4.1;
+  option host-name "freydis";
+  option domain-name "asgard.bruno";
+  renew 3 2026/11/25 11:51:27;
+  rebind 3 2026/11/25 11:51:27;
+  expire 3 2026/11/25 11:51:27;
+}
+lease {
+  interface "eth0";
+  fixed-address 192.168.1.50;
+  option subnet-mask 255.255.255.0;
+  option dhcp-lease-time 43200;
+  option routers 192.168.1.253;
+  option dhcp-message-type 5;
+  option dhcp-server-identifier 192.168.1.20;
+  option domain-name-servers 192.168.1.22;
+  option dhcp-renewal-time 900;
+  option dhcp-rebinding-time 1800;
+  option ntp-servers 10.0.4.1;
+  option host-name "freydis";
+  option domain-name "asgard.bruno";
+  renew 3 2026/11/25 12:03:38;
+  rebind 3 2026/11/25 12:21:28;
+  expire 3 2026/11/25 23:51:28;
+}

@@ -1,0 +1,35 @@
+$TTL 86400
+@	IN	SOA	ragnar.kattegat.bruno. root.kattegat.bruno. (
+			2024112404	; Serial
+			604800		; Refresh
+			86400		; Retry
+			2419200		; Expire
+			86400 )		; Negative Cache TTL
+;
+@	IN	NS	ragnar.kattegat.bruno.
+@	IN	NS	lagertha.kattegat.bruno.
+;
+ragnar		IN	A	192.168.1.22
+lagertha	IN	A	192.168.1.23
+bjorn		IN	A	192.168.1.24
+;
+harald		IN	A	192.168.1.54
+kalf		IN	A	192.168.1.154
+;
+drakkar		IN	A	192.168.1.60
+drakkar		IN	A	192.168.1.61
+;
+mjolnir		IN	CNAME	kalf.kattegat.bruno.
+;
+@		IN	MX	10 harald.kattegat.bruno.
+;
+info		IN	TXT	"Till Valhalla!"
+;
+; Subdominio wessex
+$ORIGIN wessex.kattegat.bruno.
+ecbert		IN	A	192.168.1.40
+aethelwulf	IN	A	192.168.1.41
+;
+; Delegación de uppsala
+
+uppsala.kattegat.bruno.		IN	NS	bjorn.kattegat.bruno.

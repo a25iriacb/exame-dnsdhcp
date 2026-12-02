@@ -1,0 +1,4 @@
+zone "uppsala.kattegat.bruno" {
+	type primary;
+	file "/var/cache/bind/zonas/db.uppsala.kattegat.bruno";
+};

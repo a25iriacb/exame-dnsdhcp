@@ -1,0 +1,35 @@
+lease {
+  interface "eth0";
+  fixed-address 192.168.1.100;
+  option subnet-mask 255.255.255.0;
+  option routers 192.168.1.254;
+  option dhcp-lease-time 3600;
+  option dhcp-message-type 5;
+  option domain-name-servers 192.168.1.22;
+  option dhcp-server-identifier 192.168.1.20;
+  option dhcp-renewal-time 900;
+  option dhcp-rebinding-time 1800;
+  option host-name "halfdan";
+  renew 3 2026/11/25 11:53:27;
+  rebind 3 2026/11/25 12:11:19;
+  expire 3 2026/11/25 12:41:19;
+}
+lease {
+  interface "eth0";
+  fixed-address 192.168.1.100;
+  option subnet-mask 255.255.255.0;
+  option dhcp-lease-time 43200;
+  option routers 192.168.1.254;
+  option dhcp-message-type 5;
+  option dhcp-server-identifier 192.168.1.20;
+  option domain-name-servers 192.168.1.22;
+  option domain-search "asgard.bruno.";
+  option dhcp-renewal-time 900;
+  option dhcp-rebinding-time 1800;
+  option ntp-servers 10.0.4.1;
+  option host-name "halfdan";
+  option domain-name "asgard.bruno";
+  renew 3 2026/11/25 12:04:02;
+  rebind 3 2026/11/25 12:20:50;
+  expire 3 2026/11/25 23:50:50;
+}

@@ -1,0 +1,11 @@
+$TTL 3600	; 1 hour
+asgard.bruno.		IN SOA	ragnar.kattegat.bruno. root.kattegat.bruno. (
+				2024112502 ; serial
+				604800     ; refresh (1 week)
+				86400      ; retry (1 day)
+				2419200    ; expire (4 weeks)
+				3600       ; minimum (1 hour)
+				)
+			NS	ragnar.kattegat.bruno.
+ubbe.asgard.bruno.	A	192.168.1.81
+			A	192.168.1.83

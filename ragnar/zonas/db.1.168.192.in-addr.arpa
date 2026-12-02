@@ -1,0 +1,30 @@
+$TTL 86400
+@	IN	SOA	ragnar.kattegat.bruno. root.kattegat.bruno. (
+			2024112403	; Serial
+			604800		; Refresh
+			86400		; Retry
+			2419200		; Expire
+			86400 )		; Negative Cache TTL
+;
+@	IN	NS	ragnar.kattegat.bruno.
+@	IN	NS	lagertha.kattegat.bruno.
+;
+; Rexistros PTR para os servidores DNS
+21	IN	PTR	athelstan.kattegat.bruno.
+22	IN	PTR	ragnar.kattegat.bruno.
+23	IN	PTR	lagertha.kattegat.bruno.
+24	IN	PTR	bjorn.kattegat.bruno.
+;
+; Rexistros PTR para wessex
+40	IN	PTR	ecbert.wessex.kattegat.bruno.
+41	IN	PTR	aethelwulf.wessex.kattegat.bruno.
+;
+; Rexistros PTR para uppsala
+51	IN	PTR	floki.uppsala.kattegat.bruno.
+52	IN	PTR	helga.uppsala.kattegat.bruno.
+;
+; Rexistros PTR para outros hosts
+54	IN	PTR	harald.kattegat.bruno.
+60	IN	PTR	drakkar.kattegat.bruno.
+61	IN	PTR	drakkar.kattegat.bruno.
+154	IN	PTR	kalf.kattegat.bruno.

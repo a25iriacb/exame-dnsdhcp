@@ -1,0 +1,5 @@
+# Cada exame ten o seu propio escenario (usan os mesmos nomes de servizo e redes,
+# polo que non se levantan á vez). Descomenta o que queiras usar:
+include:
+  #- compose.dns.yml
+  - compose.dhcp.yml

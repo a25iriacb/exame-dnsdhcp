@@ -1,0 +1,49 @@
+24-Nov-2026 11:08:16.102 resolver: debug 1: fetch: ./DNSKEY
+24-Nov-2026 11:08:16.102 resolver: debug 1: fetch: ./NS
+24-Nov-2026 11:08:16.148 resolver: debug 1: fetch: ./DNSKEY
+24-Nov-2026 11:08:16.182 resolver: debug 1: resolver priming query complete: success
+24-Nov-2026 11:08:22.596 resolver: debug 1: fetch: as.com/A
+24-Nov-2026 11:08:22.638 resolver: debug 1: fetch: com/DS
+24-Nov-2026 11:08:22.712 resolver: debug 1: fetch: as.com/DS
+24-Nov-2026 11:08:22.744 resolver: debug 1: fetch: a.gtld-servers.net/A
+24-Nov-2026 11:08:22.744 resolver: debug 1: fetch: d.gtld-servers.net/A
+24-Nov-2026 11:08:22.744 resolver: debug 1: fetch: i.gtld-servers.net/A
+24-Nov-2026 11:08:22.746 resolver: debug 1: fetch: j.gtld-servers.net/A
+24-Nov-2026 11:08:22.774 resolver: debug 1: fetch: com/DNSKEY
+24-Nov-2026 11:08:22.774 resolver: debug 1: fetch: k.gtld-servers.net/A
+24-Nov-2026 11:08:22.774 resolver: debug 1: fetch: g.gtld-servers.net/A
+24-Nov-2026 11:08:22.774 resolver: debug 1: fetch: f.gtld-servers.net/A
+24-Nov-2026 11:08:22.827 resolver: debug 1: fetch: as.com/AAAA
+24-Nov-2026 11:08:22.827 resolver: debug 1: fetch: c.gtld-servers.net/A
+24-Nov-2026 11:08:22.827 resolver: debug 1: fetch: e.gtld-servers.net/A
+24-Nov-2026 11:08:22.827 resolver: debug 1: fetch: h.gtld-servers.net/A
+24-Nov-2026 11:08:22.870 resolver: debug 1: fetch: as.com/MX
+24-Nov-2026 11:08:22.870 resolver: debug 1: fetch: l.gtld-servers.net/A
+24-Nov-2026 11:08:22.870 resolver: debug 1: fetch: b.gtld-servers.net/A
+24-Nov-2026 11:08:22.870 resolver: debug 1: fetch: m.gtld-servers.net/A
+24-Nov-2026 11:08:22.874 resolver: debug 1: fetch: as.com/HTTPS
+fetch: ./DNSKEY
+fetch: ./NS
+fetch: ./DNSKEY
+resolver priming query complete: success
+fetch: floki.uppsala.kattegat.bruno/A
+fetch: bruno/DS
+fetch: kattegat.bruno/DS
+fetch: uppsala.kattegat.bruno/DS
+fetch: floki.uppsala.kattegat.bruno/DS
+fetch: ./DNSKEY
+fetch: ./NS
+fetch: ./DNSKEY
+resolver priming query complete: success
+fetch: ./DNSKEY
+fetch: ./NS
+fetch: ./DNSKEY
+resolver priming query complete: success
+fetch: ./DNSKEY
+fetch: ./NS
+fetch: ./DNSKEY
+resolver priming query complete: success
+fetch: ./DNSKEY
+fetch: ./NS
+fetch: ./DNSKEY
+resolver priming query complete: success

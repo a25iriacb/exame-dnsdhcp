@@ -1,0 +1,20 @@
+key "kattegat-bruno" {
+	algorithm HMAC-SHA256;
+	secret "x8Q4RDwaOi8Zw6IluU3A1EoLhjxcm07t8xtOyMVrYjw=";
+};
+
+server 192.168.1.22 {
+	keys { "kattegat-bruno"; };
+};
+
+zone "kattegat.bruno" {
+	type secondary;
+	file "db.kattegat.bruno";
+	primaries { 192.168.1.22; };
+};
+
+zone "1.168.192.in-addr.arpa" {
+	type secondary;
+	file "db.1.168.192.in-addr.arpa";
+	primaries { 192.168.1.22; };
+};
